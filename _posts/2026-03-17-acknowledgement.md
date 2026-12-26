@@ -2,6 +2,7 @@
 layout: blog_post
 title: 'Acknowledgement'
 date: 2026-03-17
+published: false
 tags:
   - Blog
   - Post

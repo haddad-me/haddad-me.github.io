@@ -1,11 +1,25 @@
 ---
 layout: default
-title : Showcase
-navbar_title: Showcase
+title : Projects
+navbar_title: Projects
 container_class: container-xl
 ---
 
-{% assign cards_by_group = site.showcase | sort: "date" | reverse | where: "show", true | group_by_exp: "item", "item.group" %}
+{% assign projects = site.showcase | where: "show", true | where: "project", true | sort: "date" | reverse %}
+{% assign cards_by_group = projects | group_by_exp: "item", "item.group" %}
+
+{% if cards_by_group.size == 0 %}
+<div class="row">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body p-4">
+                <h1 class="h3">Projects</h1>
+                <p class="mb-0">I’m preparing selected software projects to share here. Please check back soon.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
 
 {% for group in cards_by_group %}
 <h1>{{ group.name }}</h1>

@@ -8,6 +8,18 @@ body_attr: >-
 
 {% assign blogs_by_year = site.posts | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
 
+{% if blogs_by_year.size == 0 %}
+<div class="row">
+    <div class="col">
+        <div class="card border-0 shadow-sm bg-white">
+            <div class="card-body p-4">
+                <h1 class="h3">Blog</h1>
+                <p class="mb-0">Technical notes and articles will appear here when they’re ready to share.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% else %}
 <div class="row">
     <div class="col-12 col-lg-10">
         {% for year in blogs_by_year %}
@@ -30,3 +42,4 @@ body_attr: >-
     </div>
 
 </div>
+{% endif %}
