@@ -12,6 +12,33 @@ navbar_title: Home
 
         {% include widgets/profile_card_bio_only.html %}
 
+        {% assign selected_work = site.showcase | where: "show", true | where: "project", true | where: "selected", true | sort: "date" | reverse %}
+        <div class="row mt-3">
+            <div class="col">
+                <div class="card border-0 shadow-sm bg-white">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h2 class="h4 mb-0">Selected Work</h2>
+                            <a href="{{ '/showcase' | relative_url }}">All projects <i class="fas fa-angle-right"></i></a>
+                        </div>
+                        {% if selected_work.size == 0 %}
+                        <p class="mb-0">Selected software projects will appear here as I prepare them to share.</p>
+                        {% else %}
+                        <div class="row">
+                            {% for item in selected_work limit: 3 %}
+                            <div class="col-md-6 mb-3">
+                                <div class="h-100 p-3 border rounded">
+                                    {{ item.content }}
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
         {% if site.data.display.homepage.show_experience %}
             {% include widgets/experience_card.html %}
         {% endif %}
